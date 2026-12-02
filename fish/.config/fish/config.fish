@@ -30,6 +30,20 @@ if status is-interactive
 
     alias cdc="cd /mnt/c"
 
+    # Windows home (detected on first use)
+    function __win_home
+        set -q __win_home_cache; or set -g __win_home_cache (wslpath (cmd.exe /c "echo %USERPROFILE%" 2>/dev/null </dev/null | string trim))
+        echo $__win_home_cache
+    end
+
+    function cdh
+        cd (__win_home)
+    end
+
+    function cdd
+        cd (__win_home)/Desktop
+    end
+
     # machine-specific settings (not tracked by git)
     if test -f ~/.config/fish/local.fish
         source ~/.config/fish/local.fish
