@@ -5,6 +5,9 @@ fish/.config/fish/functions/
 fish/.config/fish/themes/
 fish/.config/fish/fish_variables
 
+# Machine-specific fish settings
+fish/.config/fish/local.fish
+
 # Installed by tpm (plugins are declared in tmux.conf)
 tmux/.config/tmux/plugins/
 

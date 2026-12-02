@@ -3,6 +3,9 @@ set fish_greeting
 fish_add_path --path --append /opt/nvim/bin
 fish_add_path --path $HOME/.local/bin
 
+set -gx EDITOR nvim
+set -gx VISUAL nvim
+
 if status is-interactive
     # zoxide (smarter cd)
     zoxide init fish | source
@@ -26,5 +29,9 @@ if status is-interactive
     alias vim="nvim"
 
     alias cdc="cd /mnt/c"
-    alias cdh="cd /mnt/c/Users/strekoza"
+
+    # machine-specific settings (not tracked by git)
+    if test -f ~/.config/fish/local.fish
+        source ~/.config/fish/local.fish
+    end
 end
